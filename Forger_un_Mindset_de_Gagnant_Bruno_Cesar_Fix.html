@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forger un Mindset de Gagnant — Bruno Cesar</title>
+<style>
+  :root {
+    --navy: #0e1726;
+    --navy-light: #1a2639;
+    --amber: #f59e0b;
+    --amber-dark: #d97706;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+    --font-size: 18px;
+  }
+
+  body.dark-mode {
+    --bg: #090d16;
+    --card-bg: #111827;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #1e293b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: var(--font-size);
+    transition: background-color 0.25s, color 0.25s;
+  }
+
+  /* Navigation sans JavaScript (CSS Radio Tabs) */
+  .nav-radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: transparent;
+    z-index: 1000;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--amber);
+    width: 12.5%;
+    transition: width 0.3s ease;
+  }
+
+  #p0:checked ~ .progress-container .progress-bar { width: 12.5%; }
+  #p1:checked ~ .progress-container .progress-bar { width: 25%; }
+  #p2:checked ~ .progress-container .progress-bar { width: 37.5%; }
+  #p3:checked ~ .progress-container .progress-bar { width: 50%; }
+  #p4:checked ~ .progress-container .progress-bar { width: 62.5%; }
+  #p5:checked ~ .progress-container .progress-bar { width: 75%; }
+  #p6:checked ~ .progress-container .progress-bar { width: 87.5%; }
+  #p7:checked ~ .progress-container .progress-bar { width: 100%; }
+
+  header {
+    position: sticky;
+    top: 0;
+    background: var(--navy);
+    color: #ffffff;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 900;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .brand {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--amber);
+    cursor: pointer;
+  }
+
+  .controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .btn-ctrl {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .btn-ctrl:hover {
+    background: rgba(255,255,255,0.2);
+  }
+
+  /* Sommaire 100% CSS */
+  #toc-toggle:checked ~ .drawer-overlay {
+    display: block;
+  }
+
+  #toc-toggle:checked ~ .drawer {
+    left: 0;
+  }
+
+  .drawer-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 950;
+    cursor: pointer;
+  }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    left: -320px;
+    width: 300px;
+    max-width: 85vw;
+    height: 100%;
+    background: var(--card-bg);
+    color: var(--text);
+    z-index: 960;
+    padding: 24px 20px;
+    overflow-y: auto;
+    transition: left 0.3s ease;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.25);
+  }
+
+  .drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .drawer h3 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--amber-dark);
+  }
+
+  .close-drawer {
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 2px 8px;
+    color: var(--text-muted);
+  }
+
+  .toc-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .toc-item:hover {
+    background: rgba(245, 158, 11, 0.12);
+  }
+
+  #p0:checked ~ .drawer .toc-0,
+  #p1:checked ~ .drawer .toc-1,
+  #p2:checked ~ .drawer .toc-2,
+  #p3:checked ~ .drawer .toc-3,
+  #p4:checked ~ .drawer .toc-4,
+  #p5:checked ~ .drawer .toc-5,
+  #p6:checked ~ .drawer .toc-6,
+  #p7:checked ~ .drawer .toc-7 {
+    background: rgba(245, 158, 11, 0.18);
+    font-weight: 700;
+    color: var(--amber-dark);
+    border-left: 3px solid var(--amber);
+  }
+
+  main {
+    max-width: 780px;
+    margin: 30px auto;
+    padding: 0 18px 80px;
+  }
+
+  .page {
+    display: none;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 48px 42px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+  }
+
+  /* Affichage des pages via CSS :checked */
+  #p0:checked ~ main #page-0,
+  #p1:checked ~ main #page-1,
+  #p2:checked ~ main #page-2,
+  #p3:checked ~ main #page-3,
+  #p4:checked ~ main #page-4,
+  #p5:checked ~ main #page-5,
+  #p6:checked ~ main #page-6,
+  #p7:checked ~ main #page-7 {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cover Page */
+  .cover-page {
+    background: var(--navy);
+    color: #ffffff;
+    text-align: center;
+    padding: 72px 36px;
+    cursor: pointer;
+    border: none;
+  }
+
+  .cover-kicker {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--amber);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 44px;
+  }
+
+  .cover-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    color: #ffffff;
+  }
+
+  .cover-bar {
+    width: 110px;
+    height: 4px;
+    background: var(--amber);
+    margin: 0 auto 32px;
+  }
+
+  .cover-subtitle {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 19px;
+    color: #e2e8f0;
+    max-width: 480px;
+    margin: 0 auto 60px;
+    line-height: 1.5;
+  }
+
+  .cover-divider {
+    width: 80%;
+    height: 1px;
+    background: rgba(255,255,255,0.18);
+    margin: 0 auto 24px;
+  }
+
+  .cover-edition {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-bottom: 14px;
+  }
+
+  .cover-author {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 36px;
+  }
+
+  .cover-cta {
+    display: inline-block;
+    background: var(--amber);
+    color: var(--navy);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 14px 30px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+  }
+
+  .cover-cta:hover {
+    background: #fbbf24;
+  }
+
+  /* Typography inside chapters */
+  .chapter-label {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--amber-dark);
+    margin-bottom: 8px;
+  }
+
+  h1.chapter-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 18px;
+    color: var(--text);
+  }
+
+  .chapter-rule {
+    width: 100%;
+    height: 2px;
+    background: var(--amber);
+    margin-bottom: 28px;
+  }
+
+  h2.section-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 28px 0 12px;
+    color: var(--text);
+  }
+
+  p {
+    margin-bottom: 18px;
+  }
+
+  ul.styled-list, ol.styled-list {
+    margin: 14px 0 22px 22px;
+  }
+
+  ul.styled-list li, ol.styled-list li {
+    margin-bottom: 14px;
+  }
+
+  .callout-box {
+    background: rgba(245, 158, 11, 0.08);
+    border-left: 4px solid var(--amber);
+    padding: 20px 24px;
+    margin: 26px 0;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .callout-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  /* Comparison Table */
+  .mindset-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 16px;
+  }
+
+  .mindset-table th {
+    background: var(--navy);
+    color: #ffffff;
+    text-align: left;
+    padding: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    width: 50%;
+  }
+
+  .mindset-table th span {
+    display: block;
+    font-weight: 400;
+    font-size: 13px;
+    margin-top: 3px;
+    color: #cbd5e1;
+  }
+
+  .mindset-table th.growth-head span {
+    color: var(--amber);
+  }
+
+  .mindset-table td {
+    padding: 16px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .mindset-table tr:nth-child(even) td {
+    background: rgba(148, 163, 184, 0.07);
+  }
+
+  /* Interactive Widgets */
+  .interactive-card {
+    background: rgba(14, 23, 38, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px;
+    margin-top: 32px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  body.dark-mode .interactive-card {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .interactive-card h4 {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--amber-dark);
+    margin-bottom: 10px;
+  }
+
+  .interactive-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .text-input, textarea.text-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card-bg);
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+  }
+
+  .btn-action {
+    background: var(--navy);
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .result-output {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: var(--card-bg);
+    border-left: 3px solid var(--amber);
+    border-radius: 4px;
+    font-size: 15px;
+    display: none;
+  }
+
+  .banner-cta {
+    background: var(--navy);
+    color: #ffffff;
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 0.12em;
+    padding: 24px;
+    border-radius: 6px;
+    margin: 34px 0 16px;
+  }
+
+  .author-signoff {
+    text-align: right;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-top: 18px;
+    font-size: 16px;
+  }
+
+  /* Navigation intégrée à chaque page (fonctionne même sans JS !) */
+  .page-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 38px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .btn-nav {
+    display: inline-block;
+    background: var(--navy);
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none;
+  }
+
+  .btn-nav:hover {
+    background: var(--amber-dark);
+  }
+
+  .btn-nav.disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .page-indicator {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  @media (max-width: 600px) {
+    .page {
+      padding: 30px 20px;
+    }
+    .cover-title {
+      font-size: 28px;
+    }
+    h1.chapter-title {
+      font-size: 23px;
+    }
+    .mindset-table th, .mindset-table td {
+      padding: 10px;
+      font-size: 14px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Contrôleurs d'état natifs (fonctionnent même si le lecteur bloque le JavaScript) -->
+<input type="radio" name="bookpage" id="p0" class="nav-radio" checked>
+<input type="radio" name="bookpage" id="p1" class="nav-radio">
+<input type="radio" name="bookpage" id="p2" class="nav-radio">
+<input type="radio" name="bookpage" id="p3" class="nav-radio">
+<input type="radio" name="bookpage" id="p4" class="nav-radio">
+<input type="radio" name="bookpage" id="p5" class="nav-radio">
+<input type="radio" name="bookpage" id="p6" class="nav-radio">
+<input type="radio" name="bookpage" id="p7" class="nav-radio">
+<input type="checkbox" id="toc-toggle" class="nav-radio">
+
+<div class="progress-container">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<header>
+  <label for="p0" class="brand" onclick="scrollTopSmooth()">Bruno Cesar • Manuel Pratique</label>
+  <div class="controls">
+    <label for="toc-toggle" class="btn-ctrl">☰ Sommaire</label>
+    <button type="button" class="btn-ctrl" onclick="changeFontSize(-1)" title="Réduire le texte">A-</button>
+    <button type="button" class="btn-ctrl" onclick="changeFontSize(1)" title="Agrandir le texte">A+</button>
+    <button type="button" class="btn-ctrl" onclick="toggleDarkMode()" id="darkBtn" title="Mode nuit">☾</button>
+  </div>
+</header>
+
+<label for="toc-toggle" class="drawer-overlay"></label>
+<aside class="drawer">
+  <div class="drawer-header">
+    <h3>Table des matières</h3>
+    <label for="toc-toggle" class="close-drawer">✕</label>
+  </div>
+  <label for="p0" class="toc-item toc-0" onclick="closeToc()">Couverture — Forger un Mindset de Gagnant</label>
+  <label for="p1" class="toc-item toc-1" onclick="closeToc()">Introduction — Le moteur invisible de votre vie</label>
+  <label for="p2" class="toc-item toc-2" onclick="closeToc()">Chapitre 1 — C'est quoi le mindset ?</label>
+  <label for="p3" class="toc-item toc-3" onclick="closeToc()">Chapitre 1 (Suite) — Fixe vs Croissance</label>
+  <label for="p4" class="toc-item toc-4" onclick="closeToc()">Chapitre 2 — L'anatomie d'un mindset de gagnant</label>
+  <label for="p5" class="toc-item toc-5" onclick="closeToc()">Chapitre 3 — Développer un mindset (Piliers 1 & 2)</label>
+  <label for="p6" class="toc-item toc-6" onclick="closeToc()">Chapitre 3 (Suite) — Développer un mindset (Piliers 3 à 5)</label>
+  <label for="p7" class="toc-item toc-7" onclick="closeToc()">Conclusion — Le premier pas vous appartient</label>
+</aside>
+
+<main id="bookTop">
+  <!-- PAGE 1 : COUVERTURE -->
+  <label for="p1" class="page cover-page" id="page-0" onclick="scrollTopSmooth()">
+    <div class="cover-kicker">Manuel Pratique</div>
+    <h1 class="cover-title">Forger un Mindset<br>de Gagnant</h1>
+    <div class="cover-bar"></div>
+    <p class="cover-subtitle">Comprendre, reprogrammer et libérer le pouvoir de son état d'esprit</p>
+    <div class="cover-divider"></div>
+    <div class="cover-edition">Édition Essentielle</div>
+    <div class="cover-author">Par Bruno Cesar</div>
+    <span class="cover-cta">Commencer la lecture →</span>
+  </label>
+
+  <!-- PAGE 2 : INTRODUCTION -->
+  <section class="page" id="page-1">
+    <div class="chapter-label">Introduction</div>
+    <h1 class="chapter-title">Le moteur invisible de votre vie</h1>
+    <div class="chapter-rule"></div>
+
+    <p>Pourquoi deux personnes disposant des mêmes compétences, des mêmes ressources et des mêmes opportunités obtiennent-elles des résultats radicalement opposés ? La réponse tient en un mot : <strong>le mindset</strong>.</p>
+
+    <p>Avant d'être une question de stratégie ou de talent, la réussite est une bataille intérieure. Ce petit livre est conçu comme un manuel de terrain pour comprendre ce mécanisme mental et bâtir, pas à pas, la psychologie de ceux qui avancent et réussissent.</p>
+
+    <div class="callout-box">
+      <div class="callout-title">L'idée clé de cet ouvrage</div>
+      <p style="margin-bottom:0;">Votre réalité extérieure est le reflet direct de votre architecture mentale intérieure. Changez votre façon de penser, et vous changerez la trajectoire de vos résultats.</p>
+    </div>
+
+    <div class="page-nav">
+      <label for="p0" class="btn-nav" onclick="scrollTopSmooth()">← Couverture</label>
+      <span class="page-indicator">2 / 8</span>
+      <label for="p2" class="btn-nav" onclick="scrollTopSmooth()">Suivant →</label>
+    </div>
+  </section>
+
+  <!-- PAGE 3 : CHAPITRE 1 -->
+  <section class="page" id="page-2">
+    <div class="chapter-label">Chapitre 1</div>
+    <h1 class="chapter-title">C'est quoi le mindset ?</h1>
+    <div class="chapter-rule"></div>
+
+    <h2 class="section-title">1. Définition simple</h2>
+    <p>Le terme anglais <em>mindset</em> se traduit littéralement par <strong>état d'esprit</strong> ou <strong>mentalité</strong>. C'est l'ensemble des croyances, des attitudes, des habitudes de pensée et des filtres à travers lesquels vous interprétez le monde, les événements et vos propres capacités.</p>
+
+    <p>Votre mindset agit comme une paire de lunettes invisibles : il dicte vos réactions face à l'échec, votre niveau d'ambition et votre capacité à passer à l'action.</p>
+
+    <h2 class="section-title">2. Les deux grands types de mindset</h2>
+    <p>Selon les travaux de la psychologue Carol Dweck, il existe deux configurations mentales principales qui déterminent notre évolution :</p>
+
+    <div class="page-nav">
+      <label for="p1" class="btn-nav" onclick="scrollTopSmooth()">← Précédent</label>
+      <span class="page-indicator">3 / 8</span>
+      <label for="p3" class="btn-nav" onclick="scrollTopSmooth()">Suivant →</label>
+    </div>
+  </section>
+
+  <!-- PAGE 4 : TABLEAU COMPARATIF -->
+  <section class="page" id="page-3">
+    <div class="chapter-label">Chapitre 1 • Les deux configurations</div>
+    <h1 class="chapter-title">État d'esprit fixe vs État d'esprit de croissance</h1>
+    <div class="chapter-rule"></div>
+
+    <table class="mindset-table">
+      <thead>
+        <tr>
+          <th>État d'esprit fixe<span>(Fixed Mindset)</span></th>
+          <th class="growth-head">État d'esprit de croissance<span>(Growth Mindset)</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Les talents et l'intelligence sont figés dès la naissance.</td>
+          <td>Les capacités se développent par le travail et l'apprentissage.</td>
+        </tr>
+        <tr>
+          <td>L'échec est vécu comme une preuve d'incompétence personnelle.</td>
+          <td>L'échec est une simple donnée technique pour s'améliorer.</td>
+        </tr>
+        <tr>
+          <td>L'effort est perçu comme inutile si l'on n'est pas « doué ».</td>
+          <td>L'effort est le chemin indispensable vers la maîtrise.</td>
+        </tr>
+        <tr>
+          <td>Les critiques sont rejetées ou prises personnellement.</td>
+          <td>Les retours sont utilisés comme un levier de progression.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="page-nav">
+      <label for="p2" class="btn-nav" onclick="scrollTopSmooth()">← Précédent</label>
+      <span class="page-indicator">4 / 8</span>
+      <label for="p4" class="btn-nav" onclick="scrollTopSmooth()">Suivant →</label>
+    </div>
+  </section>
+
+  <!-- PAGE 5 : CHAPITRE 2 -->
+  <section class="page" id="page-4">
+    <div class="chapter-label">Chapitre 2</div>
+    <h1 class="chapter-title">L'anatomie d'un mindset de gagnant</h1>
+    <div class="chapter-rule"></div>
+
+    <p>Avoir un mindset de gagnant ne signifie pas être arrogant, écraser les autres ou ne jamais ressentir de peur. C'est adopter une posture mentale spécifique et constructive face à la réalité.</p>
+
+    <ul class="styled-list">
+      <li><strong>La responsabilité radicale :</strong> Un gagnant ne cherche pas de coupables. Qu'il soit responsable ou non d'une situation, il s'approprie la recherche de solution. Il passe de <em>« C'est de leur faute »</em> à <em>« Que puis-je faire maintenant ? »</em>.</li>
+      <li><strong>La résilience face à l'échec :</strong> Là où la majorité abandonne au premier obstacle, le gagnant considère la difficulté comme le prix normal à payer pour progresser.</li>
+      <li><strong>La vision long terme :</strong> Il accepte l'inconfort immédiat (discipline, effort, apprentissage) pour obtenir des résultats durables, plutôt que de chercher la gratification instantanée.</li>
+      <li><strong>La curiosité permanente :</strong> Il n'a pas besoin d'avoir toujours raison ; il veut trouver ce qui fonctionne. Il écoute, observe et se remet en question.</li>
+    </ul>
+
+    <div class="page-nav">
+      <label for="p3" class="btn-nav" onclick="scrollTopSmooth()">← Précédent</label>
+      <span class="page-indicator">5 / 8</span>
+      <label for="p5" class="btn-nav" onclick="scrollTopSmooth()">Suivant →</label>
+    </div>
+  </section>
+
+  <!-- PAGE 6 : CHAPITRE 3 (1 & 2) -->
+  <section class="page" id="page-5">
+    <div class="chapter-label">Chapitre 3</div>
+    <h1 class="chapter-title">Comment développer un mindset de gagnant ?</h1>
+    <div class="chapter-rule"></div>
+
+    <p>Un état d'esprit n'est pas gravé dans la pierre : c'est un muscle qui s'entraîne au quotidien. Voici les 5 piliers concrets pour transformer le vôtre.</p>
+
+    <h2 class="section-title">1. Auditez et reprogrammez votre dialogue intérieur</h2>
+    <p>La personne à qui vous parlez le plus, c'est vous-même. Surveillez vos phrases automatiques et remplacez les affirmations limitantes par des questions ouvertes :</p>
+    <ul class="styled-list">
+      <li>Remplacez <em>« Je n'y arriverai jamais »</em> par <em>« Comment puis-je apprendre à le faire ? »</em>.</li>
+      <li>Ajoutez le mot <strong>« encore »</strong> à la fin de vos constats : <em>« Je ne maîtrise pas ce domaine... encore. »</em></li>
+    </ul>
+
+    <div class="interactive-card">
+      <h4>Exercice interactif : Le pouvoir du « Encore »</h4>
+      <p>Écrivez une phrase limitante que vous vous dites souvent (ex. : « Je ne sais pas parler en public ») pour la reprogrammer :</p>
+      <div class="input-row">
+        <input type="text" id="limitingInput" class="text-input" placeholder="Ex : Je n'arrive pas à lancer mon projet...">
+        <button type="button" class="btn-action" onclick="reframeThought()">Reprogrammer</button>
+      </div>
+      <div class="result-output" id="reframeResult"></div>
+    </div>
+
+    <h2 class="section-title">2. Sortez volontairement de votre zone de confort</h2>
+    <p>La confiance en soi ne précède pas l'action ; elle en est le résultat. Habituez votre cerveau à l'inconfort en relevant régulièrement de petits défis : prendre la parole, lancer un projet imparfait, apprendre une nouvelle compétence complexe.</p>
+
+    <div class="page-nav">
+      <label for="p4" class="btn-nav" onclick="scrollTopSmooth()">← Précédent</label>
+      <span class="page-indicator">6 / 8</span>
+      <label for="p6" class="btn-nav" onclick="scrollTopSmooth()">Suivant →</label>
+    </div>
+  </section>
+
+  <!-- PAGE 7 : CHAPITRE 3 (3, 4 & 5) -->
+  <section class="page" id="page-6">
+    <div class="chapter-label">Chapitre 3 • Suite</div>
+    <h1 class="chapter-title">Les piliers de l'environnement et de l'action</h1>
+    <div class="chapter-rule"></div>
+
+    <h2 class="section-title">3. Choisissez votre environnement avec soin</h2>
+    <p>Vous êtes la moyenne des cinq personnes que vous côtoyez le plus, mais aussi des contenus que vous consommez.</p>
+    <ul class="styled-list">
+      <li>Entourez-vous de personnes ambitieuses, bienveillantes et orientées vers les solutions.</li>
+      <li>Réduisez l'exposition aux plaintes constantes, aux actualités anxiogènes et aux personnes qui projettent leurs propres peurs sur vos projets.</li>
+    </ul>
+
+    <h2 class="section-title">4. Transformez vos objectifs en systèmes quotidiens</h2>
+    <p>Avoir un grand rêve donne une direction, mais ce sont vos habitudes quotidiennes qui garantissent le résultat. Concentrez-vous sur la constance plutôt que sur l'intensité : mieux vaut 30 minutes d'effort ciblé chaque jour que 5 heures une fois par mois.</p>
+
+    <h2 class="section-title">5. Pratiquez le bilan objectif</h2>
+    <p>À la fin de chaque semaine, posez-vous trois questions simples pour ajuster votre trajectoire :</p>
+    <ol class="styled-list">
+      <li><em>Qu'est-ce qui a bien fonctionné cette semaine ?</em> (Pour capitaliser dessus)</li>
+      <li><em>Qu'est-ce qui n'a pas fonctionné et pourquoi ?</em> (Sans jugement émotionnel)</li>
+      <li><em>Quelle est l'action prioritaire à ajuster la semaine prochaine ?</em></li>
+    </ol>
+
+    <div class="interactive-card">
+      <h4>Carnet de bilan hebdomadaire</h4>
+      <p>Notez vos réponses aux 3 questions de la semaine :</p>
+      <textarea id="weeklyReview" class="text-input" rows="4" placeholder="1. Ce qui a bien fonctionné : ...&#10;2. Ce qui n'a pas fonctionné : ...&#10;3. Action prioritaire : ..." oninput="saveReview()"></textarea>
+    </div>
+
+    <div class="page-nav">
+      <label for="p5" class="btn-nav" onclick="scrollTopSmooth()">← Précédent</label>
+      <span class="page-indicator">7 / 8</span>
+      <label for="p7" class="btn-nav" onclick="scrollTopSmooth()">Suivant →</label>
+    </div>
+  </section>
+
+  <!-- PAGE 8 : CONCLUSION -->
+  <section class="page" id="page-7">
+    <div class="chapter-label">Conclusion</div>
+    <h1 class="chapter-title">Le premier pas vous appartient</h1>
+    <div class="chapter-rule"></div>
+
+    <p>Le mindset de gagnant n'est pas un don réservé à une élite : c'est une décision renouvelée chaque matin.</p>
+
+    <p>Vous ne contrôlez pas toujours les cartes que la vie vous distribue, mais vous avez le contrôle absolu sur la façon dont vous décidez de les jouer. Chaque pensée que vous nourrissez et chaque petite action que vous posez aujourd'hui construit la personne que vous serez demain.</p>
+
+    <div class="banner-cta">À VOUS DE JOUER.</div>
+
+    <div class="author-signoff">— Bruno Cesar</div>
+
+    <div class="page-nav">
+      <label for="p6" class="btn-nav" onclick="scrollTopSmooth()">← Précédent</label>
+      <span class="page-indicator">8 / 8</span>
+      <label for="p0" class="btn-nav" onclick="scrollTopSmooth()">↺ Couverture</label>
+    </div>
+  </section>
+</main>
+
+<script>
+  let currentFontSize = 18;
+
+  function scrollTopSmooth() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function closeToc() {
+    const toggle = document.getElementById('toc-toggle');
+    if (toggle) toggle.checked = false;
+    scrollTopSmooth();
+  }
+
+  function changeFontSize(delta) {
+    currentFontSize = Math.min(24, Math.max(14, currentFontSize + delta * 2));
+    document.documentElement.style.setProperty('--font-size', currentFontSize + 'px');
+  }
+
+  function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    document.getElementById('darkBtn').textContent = isDark ? '☀' : '☾';
+  }
+
+  function reframeThought() {
+    const input = document.getElementById('limitingInput').value.trim();
+    const out = document.getElementById('reframeResult');
+    if (!input) return;
+    let clean = input.replace(/[.!?]+$/, '');
+    out.innerHTML = '<strong>Nouvelle programmation :</strong> « ' + clean + '... <em>encore</em>. Comment puis-je apprendre à avancer dès aujourd'hui ? »';
+    out.style.display = 'block';
+  }
+
+  function saveReview() {
+    const val = document.getElementById('weeklyReview').value;
+    try {
+      localStorage.setItem('mindset_gagnant_bilan', val);
+    } catch (e) {}
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    try {
+      const saved = localStorage.getItem('mindset_gagnant_bilan');
+      if (saved) document.getElementById('weeklyReview').value = saved;
+    } catch (e) {}
+  });
+</script>
+</body>
+</html>
